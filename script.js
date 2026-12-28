@@ -542,10 +542,19 @@ function startQuiz() {
    ========================================== */
 
 function renderQuestion() {
+   console.log("DAD.EXE QUESTION INDEX:", quizState.currentQuestion);
+    if (quizState.currentQuestion >= questions.length) {
+        showFinalAuthorisation();
+        return;
+    }
+
     const question = questions[quizState.currentQuestion];
 
     if (!question) {
-        console.error("DAD.EXE: Question not found.");
+        console.error(
+            "DAD.EXE: Invalid question index:",
+            quizState.currentQuestion
+        );
         return;
     }
 
@@ -554,7 +563,6 @@ function renderQuestion() {
     const number = quizState.currentQuestion + 1;
 
     questionCategory.textContent = question.category;
-
     questionCounter.textContent =
         `${String(number).padStart(2, "0")} / ${questions.length}`;
 
@@ -581,7 +589,6 @@ function renderQuestion() {
         }
 
         attachAnswerBehaviour(button, answer);
-
         answerContainer.appendChild(button);
     });
 }
@@ -746,25 +753,21 @@ function acceptAnswer(answer) {
     setTimeout(() => {
         quizState.currentQuestion++;
 
-        // After question 5: loading interruption.
         if (completedQuestion === 4) {
             startLoadingInterruption();
             return;
         }
 
-        // After question 10: administrator interruption.
         if (completedQuestion === 9) {
             showAdminInterruption();
             return;
         }
 
-        // After question 11: final authorisation.
         if (quizState.currentQuestion >= questions.length) {
             showFinalAuthorisation();
             return;
         }
 
-        // Otherwise, display the next question.
         renderQuestion();
 
     }, 850);
