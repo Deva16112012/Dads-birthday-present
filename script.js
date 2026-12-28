@@ -1014,11 +1014,8 @@ function showAdminInterruption() {
 }
 
 document.getElementById("admin-continue").addEventListener("click", () => {
-
-    showFinalAuthorisation();
-
+    renderQuestion();
 });
-
 
 /* ==========================================
    16. FINAL AUTHORISATION
