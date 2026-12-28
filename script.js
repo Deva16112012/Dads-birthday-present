@@ -813,17 +813,19 @@ function startLoadingInterruption() {
 
 
 /* ==========================================
-   15. ADMIN INTERRUPTION
+   15. ADMIN PRIVILEGES INTERRUPTION
    ========================================== */
 
 function showAdminInterruption() {
     showScreen("admin-screen");
 }
 
-document.getElementById("admin-continue").addEventListener("click", () => {
-    // Continue to question 11, not final authorisation.
+const adminContinue = document.getElementById("admin-continue");
+
+adminContinue.addEventListener("click", () => {
+    console.log("Admin continue clicked!");
+
     renderQuestion();
-    showScreen("quiz-screen");
 });
 
 
