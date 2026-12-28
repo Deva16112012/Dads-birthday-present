@@ -724,6 +724,7 @@ function makeTransformedButton(text, feedback) {
 }
 
 
+
 /* ==========================================
    13. ACCEPT ANSWER
    ========================================== */
@@ -745,28 +746,30 @@ function acceptAnswer(answer) {
     setTimeout(() => {
         quizState.currentQuestion++;
 
-        // After question 5.
+        // After question 5: loading interruption.
         if (completedQuestion === 4) {
             startLoadingInterruption();
             return;
         }
 
-        // After question 10.
+        // After question 10: administrator interruption.
         if (completedQuestion === 9) {
             showAdminInterruption();
             return;
         }
 
-        // After question 11.
-        if (completedQuestion === 11) {
+        // After question 11: final authorisation.
+        if (quizState.currentQuestion >= questions.length) {
             showFinalAuthorisation();
             return;
         }
 
+        // Otherwise, display the next question.
         renderQuestion();
 
     }, 850);
 }
+
 
 
 /* ==========================================
@@ -812,6 +815,7 @@ function startLoadingInterruption() {
 }
 
 
+
 /* ==========================================
    15. ADMIN PRIVILEGES INTERRUPTION
    ========================================== */
@@ -822,10 +826,14 @@ function showAdminInterruption() {
 
 const adminContinue = document.getElementById("admin-continue");
 
-adminContinue.addEventListener("click", () => {
-    showScreen("quiz-screen");
+adminContinue.addEventListener("click", (event) => {
+    event.preventDefault();
+
+    // Resume the quiz at question 11.
     renderQuestion();
+    showScreen("quiz-screen");
 });
+
 
 /* ==========================================
    16. FINAL AUTHORISATION
