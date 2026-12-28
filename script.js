@@ -758,7 +758,7 @@ function acceptAnswer(answer) {
         }
 
         // After question 11.
-        if (completedQuestion === 10) {
+        if (completedQuestion === 11) {
             showFinalAuthorisation();
             return;
         }
@@ -823,10 +823,9 @@ function showAdminInterruption() {
 const adminContinue = document.getElementById("admin-continue");
 
 adminContinue.addEventListener("click", () => {
-    console.log("ADMIN BUTTON CLICKED");
-    showFinalAuthorisation();
+    showScreen("quiz-screen");
+    renderQuestion();
 });
-
 
 /* ==========================================
    16. FINAL AUTHORISATION
