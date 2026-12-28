@@ -1,6 +1,7 @@
 
 /* ==========================================
    DAD.EXE — MAIN JAVASCRIPT
+   CLEAN REBUILD · BUILD 28.12.26
    ========================================== */
 
 
@@ -10,22 +11,18 @@
 
 const screens = document.querySelectorAll(".screen");
 
-function showScreen(screenId) {
+function showScreen(id) {
+    screens.forEach(screen => screen.classList.remove("active"));
 
-    screens.forEach(screen => {
-        screen.classList.remove("active");
-    });
+    const target = document.getElementById(id);
 
-    const target = document.getElementById(screenId);
-
-    if (target) {
-        target.classList.add("active");
+    if (!target) {
+        console.error(`DAD.EXE: Screen "${id}" not found.`);
+        return;
     }
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
+    target.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 
@@ -48,17 +45,15 @@ const bootMessages = [
 ];
 
 initialiseBtn.addEventListener("click", () => {
-
     initialiseBtn.disabled = true;
 
     let progress = 0;
 
     const interval = setInterval(() => {
+        progress = Math.min(progress + 5, 100);
 
-        progress += 5;
-
-        bootBar.style.width = progress + "%";
-        bootPercent.textContent = progress + "%";
+        bootBar.style.width = `${progress}%`;
+        bootPercent.textContent = `${progress}%`;
 
         const messageIndex = Math.min(
             Math.floor(progress / 25),
@@ -68,18 +63,14 @@ initialiseBtn.addEventListener("click", () => {
         bootStatus.textContent = bootMessages[messageIndex];
 
         if (progress >= 100) {
-
             clearInterval(interval);
 
             setTimeout(() => {
                 showScreen("dashboard-screen");
                 initialiseBtn.disabled = false;
             }, 400);
-
         }
-
     }, 90);
-
 });
 
 
@@ -88,7 +79,6 @@ initialiseBtn.addEventListener("click", () => {
    ========================================== */
 
 const moduleContent = {
-
     profile: {
         title: "USER PROFILE",
         text: `
@@ -144,7 +134,6 @@ const moduleContent = {
             <p>This is your sign, Father.</p>
         `
     }
-
 };
 
 
@@ -153,7 +142,6 @@ const moduleContent = {
    ========================================== */
 
 const modalOverlay = document.getElementById("modal-overlay");
-
 const modalTitle = document.getElementById("modal-title");
 const modalLabel = document.getElementById("modal-label");
 const modalContent = document.getElementById("modal-content");
@@ -165,7 +153,6 @@ let modalCallback = null;
 let previousFocus = null;
 
 function openModal(title, content, label = "SYSTEM MESSAGE", callback = null) {
-
     previousFocus = document.activeElement;
 
     modalTitle.textContent = title;
@@ -180,34 +167,41 @@ function openModal(title, content, label = "SYSTEM MESSAGE", callback = null) {
     modalCallback = callback;
 
     modalOverlay.classList.remove("hidden");
-
     modalAcknowledge.focus();
 }
 
 function closeModal() {
-
-    if (modalOverlay.classList.contains("hidden")) {
-        return;
-    }
+    if (modalOverlay.classList.contains("hidden")) return;
 
     modalOverlay.classList.add("hidden");
 
     const callback = modalCallback;
-
     modalCallback = null;
 
     if (previousFocus && previousFocus.isConnected) {
         previousFocus.focus();
     }
 
-    if (callback) {
-        callback();
-    }
-
+    if (callback) callback();
 }
 
 modalClose.addEventListener("click", closeModal);
 modalAcknowledge.addEventListener("click", closeModal);
+
+modalOverlay.addEventListener("click", event => {
+    if (event.target === modalOverlay) {
+        closeModal();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (
+        event.key === "Escape" &&
+        !modalOverlay.classList.contains("hidden")
+    ) {
+        closeModal();
+    }
+});
 
 
 /* ==========================================
@@ -215,9 +209,7 @@ modalAcknowledge.addEventListener("click", closeModal);
    ========================================== */
 
 document.querySelectorAll(".module-card").forEach(card => {
-
     card.addEventListener("click", () => {
-
         const moduleName = card.dataset.module;
 
         if (moduleName === "memory") {
@@ -228,11 +220,13 @@ document.querySelectorAll(".module-card").forEach(card => {
         const data = moduleContent[moduleName];
 
         if (data) {
-            openModal(data.title, data.text, "APPLICATION MODULE");
+            openModal(
+                data.title,
+                data.text,
+                "APPLICATION MODULE"
+            );
         }
-
     });
-
 });
 
 
@@ -241,31 +235,17 @@ document.querySelectorAll(".module-card").forEach(card => {
    ========================================== */
 
 function openGallery() {
-
     const gallery = document.createElement("div");
     gallery.className = "modal-gallery";
 
     const photos = [
-        {
-            src: "assets/dad-1.jpg",
-            caption: "Dad's archive"
-        },
-        {
-            src: "assets/dad-2.jpg",
-            caption: "Another memory"
-        },
-        {
-            src: "assets/family-1.jpg",
-            caption: "Family collection"
-        },
-        {
-            src: "assets/family-2.jpg",
-            caption: "Stored memory"
-        }
+        { src: "assets/dad-1.jpg", caption: "Dad's archive" },
+        { src: "assets/dad-2.jpg", caption: "Another memory" },
+        { src: "assets/family-1.jpg", caption: "Family collection" },
+        { src: "assets/family-2.jpg", caption: "Stored memory" }
     ];
 
     photos.forEach(photo => {
-
         const figure = document.createElement("figure");
 
         const image = document.createElement("img");
@@ -282,7 +262,6 @@ function openGallery() {
 
         figure.append(image, caption);
         gallery.appendChild(figure);
-
     });
 
     openModal(
@@ -292,44 +271,25 @@ function openGallery() {
     );
 
     setTimeout(() => {
-
         if (gallery.children.length === 0) {
             modalContent.textContent =
                 "No photographs found. Add your pictures to the assets folder to populate this archive.";
         }
-
-    }, 300);
-
+    }, 500);
 }
 
 
 /* ==========================================
-   7. QUIZ CONFIGURATION
+   7. QUIZ QUESTIONS
    ========================================== */
 
-/*
-   Behaviour types:
-
-   correct    = immediately accepted
-   dodge      = moves away from pointer
-   transform  = changes its text
-   shrink     = gradually becomes smaller
-   popup      = displays a modal
-   warning    = displays feedback
-   */
-
 const questions = [
-
     {
         category: "ANNUAL PERFORMANCE REVIEW",
         question: "Did you improve this year?",
         hint: "Self-assessment. Be honest.",
-
         answers: [
-            {
-                text: "YES",
-                type: "correct"
-            },
+            { text: "YES", type: "correct" },
             {
                 text: "NO",
                 type: "dodge",
@@ -348,12 +308,8 @@ const questions = [
         category: "FUTURE PREDICTION MODULE",
         question: "Will I achieve my goals next year?",
         hint: "The system is choosing optimism.",
-
         answers: [
-            {
-                text: "YES",
-                type: "correct"
-            },
+            { text: "YES", type: "correct" },
             {
                 text: "NO",
                 type: "dodge",
@@ -371,12 +327,8 @@ const questions = [
         category: "PARENTAL PERFORMANCE AUDIT",
         question: "Are you doing a good job as a dad?",
         hint: "This question has only one acceptable outcome. Obviously.",
-
         answers: [
-            {
-                text: "YES",
-                type: "correct"
-            },
+            { text: "YES", type: "correct" },
             {
                 text: "NO",
                 type: "transform",
@@ -395,12 +347,8 @@ const questions = [
         category: "PENDING ADVENTURE TRACKER",
         question: "Should you finally go trekking?",
         hint: "The trekking module has been waiting patiently.",
-
         answers: [
-            {
-                text: "YES",
-                type: "correct"
-            },
+            { text: "YES", type: "correct" },
             {
                 text: "NO",
                 type: "transform",
@@ -420,12 +368,8 @@ const questions = [
         category: "IMPORTANT FOOD SCIENCE",
         question: "Is butterscotch superior?",
         hint: "A highly scientific and completely unbiased question.",
-
         answers: [
-            {
-                text: "YES",
-                type: "correct"
-            },
+            { text: "YES", type: "correct" },
             {
                 text: "NO",
                 type: "warning",
@@ -443,12 +387,8 @@ const questions = [
         category: "OBSERVATION SYSTEM TEST",
         question: "Do you notice everything?",
         hint: "Careful. This question may be testing you.",
-
         answers: [
-            {
-                text: "YES",
-                type: "correct"
-            },
+            { text: "YES", type: "correct" },
             {
                 text: "NO",
                 type: "dodge",
@@ -466,12 +406,8 @@ const questions = [
         category: "RESOURCE ALLOCATION",
         question: "Should Dad get unlimited sweets?",
         hint: "Budget department has been deliberately excluded.",
-
         answers: [
-            {
-                text: "YES",
-                type: "correct"
-            },
+            { text: "YES", type: "correct" },
             {
                 text: "NO",
                 type: "transform",
@@ -485,12 +421,8 @@ const questions = [
         category: "ADMINISTRATOR AUTHORITY CHECK",
         question: "Is Dad always right?",
         hint: "Please answer without consulting the family constitution.",
-
         answers: [
-            {
-                text: "YES",
-                type: "correct"
-            },
+            { text: "YES", type: "correct" },
             {
                 text: "NO",
                 type: "popup",
@@ -503,12 +435,8 @@ const questions = [
         category: "RISK ASSESSMENT / FAMILY EDITION",
         question: "Will you support my questionable experiments?",
         hint: "Terms and conditions may apply. Details withheld.",
-
         answers: [
-            {
-                text: "YES",
-                type: "correct"
-            },
+            { text: "YES", type: "correct" },
             {
                 text: "NO",
                 type: "dodge",
@@ -527,7 +455,6 @@ const questions = [
         category: "WELLBEING CHECK",
         question: "Do you deserve a break?",
         hint: "The system recommends saying yes.",
-
         answers: [
             {
                 text: "YES",
@@ -547,12 +474,8 @@ const questions = [
         category: "FINAL WELLBEING DIRECTIVE",
         question: "Should Dad be happier?",
         hint: "This is a mandatory happiness update.",
-
         answers: [
-            {
-                text: "YES",
-                type: "correct"
-            },
+            { text: "YES", type: "correct" },
             {
                 text: "YES, EVEN WITH A HEADACHE",
                 type: "correct",
@@ -570,7 +493,6 @@ const questions = [
             }
         ]
     }
-
 ];
 
 
@@ -579,29 +501,18 @@ const questions = [
    ========================================== */
 
 const quizState = {
-
     currentQuestion: 0,
-
-    totalQuestions: questions.length,
-
-    attempts: 0,
-
-    completed: false,
-
-    locked: false
-
+    locked: false,
+    completed: false
 };
 
 const questionTitle = document.getElementById("question-title");
 const questionHint = document.getElementById("question-hint");
-
 const questionCategory = document.getElementById("quiz-category");
 const questionCounter = document.getElementById("question-counter");
-
 const questionLabel = document.getElementById("question-label");
 
 const answerContainer = document.getElementById("answer-container");
-
 const quizFeedback = document.getElementById("quiz-feedback");
 const quizProgressBar = document.getElementById("quiz-progress-bar");
 
@@ -617,64 +528,53 @@ document.getElementById("dashboard-back").addEventListener("click", () => {
 });
 
 function startQuiz() {
-
     quizState.currentQuestion = 0;
-    quizState.attempts = 0;
-    quizState.completed = false;
     quizState.locked = false;
-
-    showScreen("quiz-screen");
+    quizState.completed = false;
 
     renderQuestion();
-
+    showScreen("quiz-screen");
 }
 
 
 /* ==========================================
-   10. QUESTION RENDERING
+   10. RENDER QUESTION
    ========================================== */
 
 function renderQuestion() {
-
     const question = questions[quizState.currentQuestion];
 
-    if (!question) return;
+    if (!question) {
+        console.error("DAD.EXE: Question not found.");
+        return;
+    }
 
     quizState.locked = false;
 
-    quizState.attempts = 0;
+    const number = quizState.currentQuestion + 1;
 
     questionCategory.textContent = question.category;
 
     questionCounter.textContent =
-        String(quizState.currentQuestion + 1).padStart(2, "0")
-        + " / "
-        + String(quizState.totalQuestions).padStart(2, "0");
+        `${String(number).padStart(2, "0")} / ${questions.length}`;
 
     questionLabel.textContent =
-        "QUESTION " +
-        String(quizState.currentQuestion + 1).padStart(2, "0");
+        `QUESTION ${String(number).padStart(2, "0")}`;
 
     questionTitle.textContent = question.question;
-
     questionHint.textContent = question.hint;
 
     quizProgressBar.style.width =
-        (quizState.currentQuestion / quizState.totalQuestions * 100) + "%";
+        `${(quizState.currentQuestion / questions.length) * 100}%`;
 
     quizFeedback.textContent = "AWAITING INPUT...";
+    answerContainer.replaceChildren();
 
-    answerContainer.innerHTML = "";
-
-    question.answers.forEach((answer, index) => {
-
+    question.answers.forEach(answer => {
         const button = document.createElement("button");
 
         button.className = "answer-btn";
-
         button.textContent = answer.text;
-
-        button.dataset.index = index;
 
         if (answer.type === "correct") {
             button.classList.add("accepted");
@@ -683,9 +583,7 @@ function renderQuestion() {
         attachAnswerBehaviour(button, answer);
 
         answerContainer.appendChild(button);
-
     });
-
 }
 
 
@@ -694,194 +592,135 @@ function renderQuestion() {
    ========================================== */
 
 function attachAnswerBehaviour(button, answer) {
-
     let dodgeCount = 0;
     let shrinkCount = 0;
 
-    const maximumDodges = 5;
-
     function dodge() {
-
         if (quizState.locked) return;
-
-        if (dodgeCount >= maximumDodges) {
-
-            quizFeedback.textContent =
-                "The system is reconsidering its security settings.";
-
-            return;
-        }
 
         dodgeCount++;
 
         quizFeedback.textContent =
-            answer.feedback || "Access denied.";
-
-        const container = answerContainer;
+            answer.feedback || "ACCESS DENIED.";
 
         const maxX = Math.max(
             0,
-            container.clientWidth - button.offsetWidth
+            answerContainer.clientWidth - button.offsetWidth
         );
 
         const maxY = Math.max(
             0,
-            container.clientHeight - button.offsetHeight
+            answerContainer.clientHeight - button.offsetHeight
         );
 
-        // Keep the button inside the answer area.
         const x = Math.random() * Math.min(maxX, 90);
         const y = Math.random() * Math.min(maxY, 35);
 
-        button.style.transform =
-            `translate(${x}px, ${y}px)`;
+        button.style.transform = `translate(${x}px, ${y}px)`;
 
+        if (dodgeCount >= 5) {
+            button.style.transform = "translate(0, 0)";
+            button.disabled = false;
+        }
     }
 
-
     function shrink() {
-
         if (quizState.locked) return;
 
         shrinkCount++;
 
-        const scale = Math.max(
-            0.55,
-            1 - shrinkCount * 0.13
-        );
+        const scale = Math.max(0.55, 1 - shrinkCount * 0.13);
 
         button.style.transform = `scale(${scale})`;
-
         quizFeedback.textContent = answer.feedback;
-
     }
 
-
     button.addEventListener("pointerenter", event => {
-
         if (event.pointerType === "touch") return;
 
-        if (answer.type === "dodge") {
-            dodge();
-        }
-
-        if (answer.type === "shrink") {
-            shrink();
-        }
-
+        if (answer.type === "dodge") dodge();
+        if (answer.type === "shrink") shrink();
     });
 
-
     button.addEventListener("click", event => {
-
         event.preventDefault();
 
         if (quizState.locked) return;
 
         switch (answer.type) {
-
             case "correct":
                 acceptAnswer(answer);
                 break;
 
-
             case "dodge":
-
-                // A tap on a touch device gets a dodge.
-                if (event.pointerType === "touch") {
-                    dodge();
-                } else {
-                    dodge();
-                }
-
+                dodge();
                 break;
-
 
             case "shrink":
                 shrink();
                 break;
 
-
             case "transform":
-
                 button.textContent = answer.replacement;
-
-                button.dataset.transformed = "true";
-
                 button.classList.add("accepted");
 
-                quizFeedback.textContent = answer.feedback || "System correction applied.";
+                quizFeedback.textContent =
+                    answer.feedback || "SYSTEM CORRECTION APPLIED.";
 
-                // The transformed button becomes the accepted answer.
                 button.onclick = null;
-
                 button.replaceWith(
-                    makeTransformedButton(answer.replacement, answer.feedback)
+                    makeTransformedButton(
+                        answer.replacement,
+                        answer.feedback
+                    )
                 );
-
                 break;
 
-
             case "popup":
-
                 openModal(
                     "SYSTEM MESSAGE",
                     answer.popup,
                     "INPUT VALIDATION",
                     () => {
-
                         if (answer.accepted) {
                             acceptAnswer(answer);
                         }
-
                     }
                 );
-
                 break;
 
-
             case "warning":
-
                 quizFeedback.innerHTML = answer.feedback;
 
                 if (answer.accepted) {
                     acceptAnswer(answer);
                 }
-
                 break;
-
         }
-
     });
-
 }
 
 
 /* ==========================================
-   12. TRANSFORMED ANSWER BUTTON
+   12. TRANSFORMED ANSWER
    ========================================== */
 
 function makeTransformedButton(text, feedback) {
-
     const button = document.createElement("button");
 
     button.className = "answer-btn accepted";
-
     button.textContent = text;
 
     button.addEventListener("click", () => {
-
         if (quizState.locked) return;
 
         acceptAnswer({
-            text: text,
-            feedback: feedback
+            text,
+            feedback
         });
-
     });
 
     return button;
-
 }
 
 
@@ -890,42 +729,36 @@ function makeTransformedButton(text, feedback) {
    ========================================== */
 
 function acceptAnswer(answer) {
-
     if (quizState.locked) return;
 
     quizState.locked = true;
 
-    quizState.attempts++;
-
-    const buttons = answerContainer.querySelectorAll("button");
-
-    buttons.forEach(button => {
+    answerContainer.querySelectorAll("button").forEach(button => {
         button.disabled = true;
     });
 
     quizFeedback.innerHTML =
         answer.feedback || "INPUT ACCEPTED. PROCEEDING...";
 
-    const currentQuestion = quizState.currentQuestion;
+    const completedQuestion = quizState.currentQuestion;
 
     setTimeout(() => {
-
         quizState.currentQuestion++;
 
         // After question 5.
-        if (currentQuestion === 4) {
+        if (completedQuestion === 4) {
             startLoadingInterruption();
             return;
         }
 
         // After question 10.
-        if (currentQuestion === 9) {
+        if (completedQuestion === 9) {
             showAdminInterruption();
             return;
         }
 
         // After question 11.
-        if (currentQuestion === 10) {
+        if (completedQuestion === 10) {
             showFinalAuthorisation();
             return;
         }
@@ -933,7 +766,6 @@ function acceptAnswer(answer) {
         renderQuestion();
 
     }, 850);
-
 }
 
 
@@ -942,101 +774,81 @@ function acceptAnswer(answer) {
    ========================================== */
 
 function startLoadingInterruption() {
-
     showScreen("loading-screen");
 
     const loadingBar = document.getElementById("loading-bar");
-
     const loadingPercent = document.getElementById("loading-percent");
-
     const loadingError = document.getElementById("loading-error");
-
     const continueButton = document.getElementById("continue-loading");
 
     loadingBar.style.width = "0%";
-
     loadingPercent.textContent = "0%";
 
     loadingError.classList.add("hidden");
-
     continueButton.classList.add("hidden");
 
     let progress = 0;
 
     const interval = setInterval(() => {
+        progress = Math.min(progress + 3, 99);
 
-        progress += 3;
+        loadingBar.style.width = `${progress}%`;
+        loadingPercent.textContent = `${progress}%`;
 
         if (progress >= 99) {
-            progress = 99;
-        }
-
-        loadingBar.style.width = progress + "%";
-
-        loadingPercent.textContent = progress + "%";
-
-        if (progress === 99) {
-
             clearInterval(interval);
 
             setTimeout(() => {
-
                 loadingError.classList.remove("hidden");
-
                 continueButton.classList.remove("hidden");
-
             }, 1400);
-
         }
-
     }, 55);
 
-
     continueButton.onclick = () => {
-
-        showScreen("quiz-screen");
-
         renderQuestion();
-
+        showScreen("quiz-screen");
     };
-
 }
 
 
 /* ==========================================
-   15. ADMIN PRIVILEGES INTERRUPTION
+   15. ADMIN INTERRUPTION
    ========================================== */
 
 function showAdminInterruption() {
-
     showScreen("admin-screen");
-
 }
 
 document.getElementById("admin-continue").addEventListener("click", () => {
+    // Continue to question 11, not final authorisation.
     renderQuestion();
+    showScreen("quiz-screen");
 });
+
 
 /* ==========================================
    16. FINAL AUTHORISATION
    ========================================== */
 
-function showFinalAuthorisation(){
-   
-   quizState.locked = false;
+function showFinalAuthorisation() {
+    quizState.locked = false;
 
     showScreen("final-auth-screen");
 
     const yesButton = document.getElementById("final-yes");
-
     const noButton = document.getElementById("final-no");
-
     const feedback = document.getElementById("final-feedback");
 
     let attempts = 0;
 
-    yesButton.onclick = () => {
+    yesButton.disabled = false;
+    noButton.disabled = false;
+    noButton.style.transform = "translateX(0)";
 
+    feedback.textContent = "AWAITING FINAL AUTHORISATION...";
+
+    yesButton.onclick = () => {
         if (quizState.locked) return;
 
         quizState.locked = true;
@@ -1046,14 +858,11 @@ function showFinalAuthorisation(){
 
         feedback.textContent = "FINAL AUTHORISATION ACCEPTED.";
 
-        setTimeout(() => {
-            showFinalReport();
-        }, 700);
-
+        setTimeout(showFinalReport, 700);
     };
 
-
     noButton.onclick = () => {
+        if (quizState.locked) return;
 
         attempts++;
 
@@ -1072,9 +881,7 @@ function showFinalAuthorisation(){
             attempts >= 3
                 ? "ACCESS DENIED. BIRTHDAY PRIVILEGES CANNOT BE REVOKED."
                 : "403 FORBIDDEN. YOU ARE NOT ALLOWED TO REJECT YOUR BIRTHDAY.";
-
     };
-
 }
 
 
@@ -1083,7 +890,6 @@ function showFinalAuthorisation(){
    ========================================== */
 
 function showFinalReport() {
-
     showScreen("final-screen");
 
     quizState.completed = true;
@@ -1094,22 +900,17 @@ function showFinalReport() {
 
     let score = 0;
 
+    scoreNumber.textContent = "0";
+
     const interval = setInterval(() => {
-
-        score += 2500;
-
-        if (score >= 100000) {
-
-            score = 100000;
-
-            clearInterval(interval);
-
-        }
+        score = Math.min(score + 2500, 100000);
 
         scoreNumber.textContent = score.toLocaleString("en-IN");
 
+        if (score >= 100000) {
+            clearInterval(interval);
+        }
     }, 35);
-
 }
 
 
@@ -1118,43 +919,21 @@ function showFinalReport() {
    ========================================== */
 
 document.getElementById("open-letter-btn").addEventListener("click", () => {
-
     showScreen("letter-screen");
-
 });
 
 
 /* ==========================================
-   19. KEYBOARD MODAL SUPPORT
+   19. INITIALISATION
    ========================================== */
 
-document.addEventListener("keydown", event => {
+showScreen("boot-screen");
 
-    if (event.key === "Escape" &&
-        !modalOverlay.classList.contains("hidden")) {
+console.log(
+    "%c DAD.EXE SYSTEM ONLINE ",
+    "background:#10294F;color:#8CE7ED;padding:10px;font-weight:bold;"
+);
 
-        closeModal();
-
-    }
-
-});
-
-
-/* ==========================================
-   20. INITIALISATION
-   ========================================== */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    showScreen("boot-screen");
-
-    console.log(
-        "%c DAD.EXE SYSTEM ONLINE ",
-        "background:#10294F;color:#8CE7ED;padding:10px;font-weight:bold;"
-    );
-
-    console.log(
-        "Developer note: Please do not let Father inspect the source code."
-    );
-
-});
+console.log(
+    "Developer note: Please do not let Father inspect the source code."
+);
