@@ -1024,7 +1024,9 @@ document.getElementById("admin-continue").addEventListener("click", () => {
    16. FINAL AUTHORISATION
    ========================================== */
 
-function showFinalAuthorisation() {
+function showFinalAuthorisation() :
+   
+   quizState.locked = false;
 
     showScreen("final-auth-screen");
 
