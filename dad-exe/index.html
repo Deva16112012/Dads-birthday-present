@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2677d9">
+  <title>DAD.EXE — Birthday Deployment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="DAD.EXE home"><span class="brand-mark">D</span><span>DAD<span class="brand-dot">.</span>EXE</span></a>
+    <div class="top-status"><span class="pulse"></span> SYSTEM ONLINE <span class="version">v. birthday</span></div>
+  </header>
+
+  <main>
+    <section class="screen active" id="boot-screen">
+      <div class="boot-card glass">
+        <div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>startup_sequence.log</span><span class="mono muted">READ ONLY</span></div>
+        <div class="boot-content">
+          <div class="eyebrow"><span class="tiny-square"></span> A VERY IMPORTANT SYSTEM UPDATE</div>
+          <h1>Hey, <span class="gradient-text">Father dearest.</span></h1>
+          <p class="hero-copy">A birthday-related software deployment has been detected.</p>
+          <div class="terminal" aria-label="System startup log">
+            <div class="terminal-head"><span>dad@birthday: ~</span><span>● ● ●</span></div>
+            <div id="boot-lines" class="terminal-lines">
+              <p><span class="prompt">$</span> initializing DAD.EXE...</p>
+              <p><span class="ok">[ OK ]</span> loading birthday module</p>
+              <p><span class="warn">[ WARN ]</span> excessive dad energy detected</p>
+              <p><span class="ok">[ OK ]</span> proceeding anyway</p>
+            </div>
+          </div>
+          <button class="button primary" id="start-button">Launch birthday experience <span>↗</span></button>
+          <p class="micro-note">No actual servers were harmed in this deployment.</p>
+        </div>
+      </div>
+      <div class="floating-chip chip-one">100% dad certified</div>
+      <div class="floating-chip chip-two">butterscotch.dll loaded</div>
+    </section>
+
+    <section class="screen" id="dashboard-screen">
+      <div class="section-heading">
+        <div><div class="eyebrow">CONTROL PANEL / 01</div><h2>Welcome to the <span class="gradient-text">Dad Dashboard.</span></h2><p>Several modules require your extremely important attention.</p></div>
+        <div class="profile-orb">D<span>★</span></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card"><span class="stat-label">SYSTEM STATUS</span><strong><span class="live-dot"></span> Excellent-ish</strong></div>
+        <div class="stat-card"><span class="stat-label">OBSERVATION LEVEL</span><strong>Suspiciously high</strong></div>
+        <div class="stat-card"><span class="stat-label">BIRTHDAY MODE</span><strong class="blue-text">ACTIVATED</strong></div>
+      </div>
+      <div class="module-grid">
+        <button class="module-card" data-modal="profile"><span class="module-icon blue-icon">⌘</span><span class="module-code">01 / PROFILE</span><strong>DAD_PROFILE</strong><small>Inspect the human behind the system.</small><span class="module-arrow">↗</span></button>
+        <button class="module-card" data-modal="food"><span class="module-icon peach-icon">✦</span><span class="module-code">02 / FUEL</span><strong>FOOD.exe</strong><small>Critical information. Mostly snacks.</small><span class="module-arrow">↗</span></button>
+        <button class="module-card" data-modal="history"><span class="module-icon violet-icon">⌛</span><span class="module-code">03 / ARCHIVES</span><strong>HISTORY.log</strong><small>For a person who likes history.</small><span class="module-arrow">↗</span></button>
+        <button class="module-card" data-modal="cinema"><span class="module-icon cyan-icon">▶</span><span class="module-code">04 / ENTERTAINMENT</span><strong>CINEMA.dll</strong><small>Movie mode: permanently available.</small><span class="module-arrow">↗</span></button>
+        <button class="module-card" data-modal="trek"><span class="module-icon green-icon">⌁</span><span class="module-code">05 / PENDING TASK</span><strong>TREKKING.exe</strong><small>A long-awaited feature request.</small><span class="module-arrow">↗</span></button>
+        <button class="module-card" data-modal="memories"><span class="module-icon pink-icon">▧</span><span class="module-code">06 / STORAGE</span><strong>MEMORY_STORAGE</strong><small>Some files worth keeping.</small><span class="module-arrow">↗</span></button>
+      </div>
+      <div class="dashboard-footer"><span>6 modules available</span><button class="text-button" id="to-game">Continue to security verification <span>→</span></button></div>
+    </section>
+
+    <section class="screen" id="game-screen">
+      <div class="game-layout">
+        <div class="game-intro">
+          <div class="eyebrow">SECURITY CHECK / 02</div>
+          <h2>Prove you're<br><span class="gradient-text">the Dad.</span></h2>
+          <p>Before accessing the birthday payload, please complete this extremely serious identity verification.</p>
+          <div class="game-stamp"><span>ACCESS</span><strong>RESTRICTED</strong><span>UNTIL PROVEN DAD</span></div>
+          <p class="micro-note">Hint: the system is not particularly secure.</p>
+        </div>
+        <div class="quiz-card glass">
+          <div class="quiz-top"><span class="mono">DAD_AUTH_PROTOCOL</span><span id="question-count">QUESTION 01 / 03</span></div>
+          <div class="progress-track"><div id="quiz-progress"></div></div>
+          <div id="quiz-content">
+            <div class="question-icon">?</div>
+            <h3 id="question-title">What is Dad's favourite ice cream?</h3>
+            <div id="answer-options" class="answer-options"></div>
+            <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
+          </div>
+          <div class="quiz-bottom"><span class="mono">ATTEMPTS: UNLIMITED (unfortunately)</span><button class="text-button hidden" id="next-question">Next question →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="final-screen">
+      <div class="final-card glass">
+        <div class="confetti-mark">✳</div>
+        <div class="eyebrow">DEPLOYMENT SUCCESSFUL / 03</div>
+        <h2>Admin access <span class="gradient-text">granted.</span></h2>
+        <p class="hero-copy">The birthday payload is ready. All systems are now focused on one very important person.</p>
+        <div class="deploy-log">
+          <p><span class="ok">[ OK ]</span> dad_identity_verified</p>
+          <p><span class="ok">[ OK ]</span> birthday_mode_enabled</p>
+          <p><span class="ok">[ OK ]</span> cake.exe prepared</p>
+          <p><span class="warn">[ NOTE ]</span> age_update requires manual approval</p>
+        </div>
+        <button class="button primary" id="reveal-letter">Open the actual birthday message <span>♥</span></button>
+        <div id="letter" class="letter hidden">
+          <div class="letter-top"><span>FROM: YOUR FAVOURITE DEVELOPER (probably)</span><span>♥</span></div>
+          <h3>Hello, Father dearest,</h3>
+          <p>Happy Birthday!!</p>
+          <p>I honestly had no idea what to give you, and I woke up a bit too late to wish you properly. T^T</p>
+          <p>I hope you enjoyed my smol present, and I hope you've had a wonderful year and enjoyed your day.</p>
+          <p>You're doing really great, and I hope the coming year brings you lots of happiness, good health, good food, and hopefully a trekking trip or two.</p>
+          <p>Anyway, that's all from me.</p>
+          <p>Happy Birthday once again, Dad.</p>
+          <p>Good night! :D</p>
+          <div class="letter-signoff">— Your not-so-secret developer</div>
+        </div>
+        <button class="text-button secret-trigger" id="secret-trigger">psst... there's one more thing <span>↗</span></button>
+        <div id="secret-message" class="secret-message hidden">
+          <div class="eyebrow">SECRET_FILE / ONLY FOR DAD</div>
+          <p>One last thing: I hope you get to go on that trekking trip soon. And keep smiling — it really suits you.</p>
+          <span class="mono">END OF FILE. HAPPY BIRTHDAY. ♥</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>© DAD.EXE — made with questionable amounts of CSS</span><span>ALL RIGHTS RESERVED BY THE BIRTHDAY BOY</span></footer>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal glass"><button class="modal-close" id="modal-close" aria-label="Close">×</button><div class="eyebrow" id="modal-eyebrow">MODULE</div><h3 id="modal-title">Module title</h3><div id="modal-body"></div></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
