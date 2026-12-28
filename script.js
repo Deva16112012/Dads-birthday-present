@@ -823,9 +823,8 @@ function showAdminInterruption() {
 const adminContinue = document.getElementById("admin-continue");
 
 adminContinue.addEventListener("click", () => {
-    console.log("Admin continue clicked!");
-
-    renderQuestion();
+    console.log("ADMIN BUTTON CLICKED");
+    showFinalAuthorisation();
 });
 
 
